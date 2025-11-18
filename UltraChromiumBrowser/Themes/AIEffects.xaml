@@ -1,0 +1,87 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- AI Pulse Animation -->
+    <Storyboard x:Key="AIPulseAnimation">
+        <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                        From="0.3" To="1.0" Duration="0:0:1"
+                        AutoReverse="True" RepeatBehavior="Forever"/>
+        <ColorAnimation Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
+                       From="#00D4FF" To="#FF6B00" Duration="0:0:2"
+                       AutoReverse="True" RepeatBehavior="Forever"/>
+    </Storyboard>
+
+    <!-- AI Glow Animation -->
+    <Storyboard x:Key="AIGlowAnimation">
+        <DoubleAnimation Storyboard.TargetProperty="(Border.Effect).(DropShadowEffect.Opacity)"
+                        From="0.2" To="0.8" Duration="0:0:1.5"
+                        AutoReverse="True" RepeatBehavior="Forever"/>
+        <DoubleAnimation Storyboard.TargetProperty="(Border.Effect).(DropShadowEffect.BlurRadius)"
+                        From="10" To="25" Duration="0:0:1.5"
+                        AutoReverse="True" RepeatBehavior="Forever"/>
+    </Storyboard>
+
+    <!-- ULTRA Loading Animation -->
+    <Storyboard x:Key="UltraLoadingAnimation">
+        <DoubleAnimation Storyboard.TargetProperty="(Border.Background).(GradientBrush.GradientStops)[0].(GradientStop.Offset)"
+                        From="0" To="1" Duration="0:0:2" RepeatBehavior="Forever"/>
+        <DoubleAnimation Storyboard.TargetProperty="(Border.Background).(GradientBrush.GradientStops)[1].(GradientStop.Offset)"
+                        From="0.5" To="1.5" Duration="0:0:2" RepeatBehavior="Forever"/>
+        <DoubleAnimation Storyboard.TargetProperty="(Border.Background).(GradientBrush.GradientStops)[2].(GradientStop.Offset)"
+                        From="1" To="2" Duration="0:0:2" RepeatBehavior="Forever"/>
+    </Storyboard>
+
+    <!-- AI Thinking Animation -->
+    <Storyboard x:Key="AIThinkingAnimation">
+        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"
+                        From="1" To="1.1" Duration="0:0:0.5"
+                        AutoReverse="True" RepeatBehavior="Forever"/>
+        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY"
+                        From="1" To="1.1" Duration="0:0:0.5"
+                        AutoReverse="True" RepeatBehavior="Forever"/>
+        <ColorAnimation Storyboard.TargetProperty="(TextBlock.Foreground).(SolidColorBrush.Color)"
+                       From="#00D4FF" To="#9D4EDD" Duration="0:0:1"
+                       AutoReverse="True" RepeatBehavior="Forever"/>
+    </Storyboard>
+
+    <!-- Chromium Engine Startup Animation -->
+    <Storyboard x:Key="ChromiumStartupAnimation">
+        <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                        From="0" To="1" Duration="0:0:0.8"/>
+        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"
+                        From="0.8" To="1" Duration="0:0:0.8"/>
+        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY"
+                        From="0.8" To="1" Duration="0:0:0.8"/>
+        <ThicknessAnimation Storyboard.TargetProperty="Margin"
+                           From="0,50,0,-50" To="0,0,0,0" Duration="0:0:0.8"/>
+    </Storyboard>
+
+    <!-- AI Security Scan Animation -->
+    <Storyboard x:Key="SecurityScanAnimation">
+        <ColorAnimation Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
+                       From="#00D4FF" To="#00FF88" Duration="0:0:0.3"
+                       AutoReverse="True" RepeatBehavior="3"/>
+        <DoubleAnimation Storyboard.TargetProperty="(Border.Effect).(DropShadowEffect.BlurRadius)"
+                        From="10" To="30" Duration="0:0:0.3"
+                        AutoReverse="True" RepeatBehavior="3"/>
+        <DoubleAnimation Storyboard.TargetProperty="(Border.Effect).(DropShadowEffect.Opacity)"
+                        From="0.3" To="0.9" Duration="0:0:0.3"
+                        AutoReverse="True" RepeatBehavior="3"/>
+    </Storyboard>
+
+    <!-- ULTRA Hover Glow -->
+    <Storyboard x:Key="UltraHoverGlow">
+        <DoubleAnimation Storyboard.TargetProperty="(Border.Effect).(DropShadowEffect.Opacity)"
+                        From="0.3" To="0.7" Duration="0:0:0.2"/>
+        <DoubleAnimation Storyboard.TargetProperty="(Border.Effect).(DropShadowEffect.BlurRadius)"
+                        From="10" To="20" Duration="0:0:0.2"/>
+    </Storyboard>
+
+    <Storyboard x:Key="UltraHoverGlowOut">
+        <DoubleAnimation Storyboard.TargetProperty="(Border.Effect).(DropShadowEffect.Opacity)"
+                        From="0.7" To="0.3" Duration="0:0:0.2"/>
+        <DoubleAnimation Storyboard.TargetProperty="(Border.Effect).(DropShadowEffect.BlurRadius)"
+                        From="20" To="10" Duration="0:0:0.2"/>
+    </Storyboard>
+
+</ResourceDictionary>

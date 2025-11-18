@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <AssemblyName>CoresBrowser.ClientServices</AssemblyName>
+    <RootNamespace>CoresBrowser.DefaultLoad.service_for_clients</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\service-server\CoresBrowser.Services.csproj" />
+  </ItemGroup>
+
+</Project>
+

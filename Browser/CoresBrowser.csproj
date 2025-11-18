@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>CoresBrowser</AssemblyName>
+    <RootNamespace>CoresBrowser</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>CoresBrowser Team</Authors>
+    <Company>CoresBrowser</Company>
+    <Product>CoresBrowser</Product>
+    <Description>Custom Web Browser with Advanced Features</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2822.45" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="System.Data.SQLite" Version="1.0.118" />
+  </ItemGroup>
+
+  <!-- Project references commented out due to build issues - modules can be added later -->
+  <!--
+  <ItemGroup>
+    <ProjectReference Include="..\DefaultLoad\server\CoresBrowser.Server.csproj" />
+    <ProjectReference Include="..\DefaultLoad\service-server\CoresBrowser.Services.csproj" />
+    <ProjectReference Include="..\DefaultLoad\service-for-clients\CoresBrowser.ClientServices.csproj" />
+    <ProjectReference Include="..\DefaultLoad\CoreBrowser-Owner-CPanelandSQL\CoresBrowser.AdminPanel.csproj" />
+    <ProjectReference Include="..\DefaultLoad\Highend-security-monitoring(owners-only)\CoresBrowser.Security.csproj" />
+  </ItemGroup>
+  -->
+
+  <ItemGroup>
+    <!-- Settings files temporarily disabled
+    <None Update="Settings\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    -->
+    <None Update="DefaultLoad\html\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="DefaultLoad\js\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
+

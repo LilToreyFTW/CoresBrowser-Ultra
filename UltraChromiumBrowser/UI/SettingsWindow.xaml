@@ -1,0 +1,309 @@
+<Window x:Class="UltraChromiumBrowser.UI.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:UltraChromiumBrowser.UI"
+        mc:Ignorable="d"
+        Title="Settings - CoresBrowser ULTRA" Height="700" Width="900"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource UltraSurfaceBrush}"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        BorderThickness="2"
+        BorderBrush="{DynamicResource UltraPrimaryBrush}">
+
+    <Window.Resources>
+        <Style x:Key="UltraSettingsGroupStyle" TargetType="GroupBox">
+            <Setter Property="Background" Value="{DynamicResource UltraSurfaceBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource UltraAccentBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Margin" Value="0,0,0,15"/>
+            <Setter Property="Padding" Value="15"/>
+        </Style>
+
+        <Style x:Key="UltraSettingsCheckBoxStyle" TargetType="CheckBox">
+            <Setter Property="Foreground" Value="{DynamicResource UltraTextBrush}"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Margin" Value="0,5"/>
+        </Style>
+
+        <Style x:Key="UltraSettingsTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Background" Value="{DynamicResource UltraSurfaceBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource UltraAccentBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="{DynamicResource UltraTextBrush}"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="Margin" Value="0,5"/>
+        </Style>
+
+        <Style x:Key="UltraSettingsButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource UltraAccentBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="true">
+                                <Setter Property="Opacity" TargetName="border" Value="0.8"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="true">
+                                <Setter Property="Opacity" TargetName="border" Value="0.6"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="UltraSettingsLabelStyle" TargetType="Label">
+            <Setter Property="Foreground" Value="{DynamicResource UltraTextBrush}"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Margin" Value="0,10,0,5"/>
+        </Style>
+    </Window.Resources>
+
+    <Border Background="{DynamicResource UltraSurfaceBrush}"
+            BorderBrush="{DynamicResource UltraPrimaryBrush}"
+            BorderThickness="2"
+            CornerRadius="10">
+
+        <Grid>
+            <!-- Custom Title Bar -->
+            <Border Height="40" VerticalAlignment="Top"
+                    Background="{DynamicResource UltraPrimaryBrush}"
+                    CornerRadius="8,8,0,0">
+                <Grid>
+                    <TextBlock Text="⚙️ ULTRA Browser Settings"
+                               Foreground="White"
+                               FontSize="16"
+                               FontWeight="Bold"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Center"/>
+                    <Button x:Name="CloseButton"
+                            Content="✕"
+                            Width="30" Height="30"
+                            HorizontalAlignment="Right"
+                            Margin="0,0,10,0"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Foreground="White"
+                            FontSize="14"
+                            Cursor="Hand"
+                            Click="CloseButton_Click"/>
+                </Grid>
+            </Border>
+
+            <!-- Main Content -->
+            <ScrollViewer Margin="0,40,0,60" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="20">
+
+                    <!-- General Settings -->
+                    <GroupBox Style="{StaticResource UltraSettingsGroupStyle}">
+                        <GroupBox.Header>
+                            <TextBlock Text="🌐 General Settings" Foreground="{DynamicResource UltraTextBrush}" FontWeight="Bold"/>
+                        </GroupBox.Header>
+                        <StackPanel>
+                            <Label Content="Homepage URL:" Style="{StaticResource UltraSettingsLabelStyle}"/>
+                            <TextBox x:Name="HomepageTextBox" Style="{StaticResource UltraSettingsTextBoxStyle}"/>
+
+                            <Label Content="Search Engine:" Style="{StaticResource UltraSettingsLabelStyle}"/>
+                            <ComboBox x:Name="SearchEngineComboBox"
+                                      Margin="0,5"
+                                      Background="{DynamicResource UltraSurfaceBrush}"
+                                      BorderBrush="{DynamicResource UltraAccentBrush}"
+                                      Foreground="{DynamicResource UltraTextBrush}">
+                                <ComboBoxItem Content="Google (https://www.google.com/search?q=)"/>
+                                <ComboBoxItem Content="DuckDuckGo (https://duckduckgo.com/?q=)"/>
+                                <ComboBoxItem Content="Bing (https://www.bing.com/search?q=)"/>
+                                <ComboBoxItem Content="Yahoo (https://search.yahoo.com/search?p=)"/>
+                            </ComboBox>
+
+                            <Label Content="Maximum Tabs:" Style="{StaticResource UltraSettingsLabelStyle}"/>
+                            <TextBox x:Name="MaxTabsTextBox" Style="{StaticResource UltraSettingsTextBoxStyle}"/>
+
+                            <CheckBox x:Name="AutoSaveTabsCheckBox"
+                                      Content="🔄 Auto-save tabs on exit"
+                                      Style="{StaticResource UltraSettingsCheckBoxStyle}"/>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <!-- Privacy & Security -->
+                    <GroupBox Style="{StaticResource UltraSettingsGroupStyle}">
+                        <GroupBox.Header>
+                            <TextBlock Text="🛡️ Privacy &amp; Security" Foreground="{DynamicResource UltraTextBrush}" FontWeight="Bold"/>
+                        </GroupBox.Header>
+                        <StackPanel>
+                            <CheckBox x:Name="EnableAISecurityCheckBox"
+                                      Content="🤖 Enable AI Security Shield"
+                                      Style="{StaticResource UltraSettingsCheckBoxStyle}"/>
+
+                            <CheckBox x:Name="BlockPopupsCheckBox"
+                                      Content="🚫 Block popup windows"
+                                      Style="{StaticResource UltraSettingsCheckBoxStyle}"/>
+
+                            <CheckBox x:Name="EnableCookiesCheckBox"
+                                      Content="🍪 Enable cookies"
+                                      Style="{StaticResource UltraSettingsCheckBoxStyle}"/>
+
+                            <CheckBox x:Name="ClearHistoryOnExitCheckBox"
+                                      Content="🗑️ Clear history on exit"
+                                      Style="{StaticResource UltraSettingsCheckBoxStyle}"/>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <!-- Performance -->
+                    <GroupBox Style="{StaticResource UltraSettingsGroupStyle}">
+                        <GroupBox.Header>
+                            <TextBlock Text="⚡ Performance &amp; Hardware" Foreground="{DynamicResource UltraTextBrush}" FontWeight="Bold"/>
+                        </GroupBox.Header>
+                        <StackPanel>
+                            <CheckBox x:Name="EnableHardwareAccelerationCheckBox"
+                                      Content="🚀 Enable hardware acceleration"
+                                      Style="{StaticResource UltraSettingsCheckBoxStyle}"/>
+
+                            <CheckBox x:Name="EnableGPUAccelerationCheckBox"
+                                      Content="🎮 Enable GPU acceleration"
+                                      Style="{StaticResource UltraSettingsCheckBoxStyle}"/>
+
+                            <Label Content="Download Directory:" Style="{StaticResource UltraSettingsLabelStyle}"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="DownloadPathTextBox"
+                                         Grid.Column="0"
+                                         Style="{StaticResource UltraSettingsTextBoxStyle}"/>
+                                <Button x:Name="BrowseDownloadPathButton"
+                                        Grid.Column="1"
+                                        Content="📁 Browse"
+                                        Style="{StaticResource UltraSettingsButtonStyle}"
+                                        Width="80"
+                                        Click="BrowseDownloadPathButton_Click"/>
+                            </Grid>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <!-- Appearance -->
+                    <GroupBox Style="{StaticResource UltraSettingsGroupStyle}">
+                        <GroupBox.Header>
+                            <TextBlock Text="🎨 Appearance" Foreground="{DynamicResource UltraTextBrush}" FontWeight="Bold"/>
+                        </GroupBox.Header>
+                        <StackPanel>
+                            <Label Content="Theme:" Style="{StaticResource UltraSettingsLabelStyle}"/>
+                            <ComboBox x:Name="ThemeComboBox"
+                                      Margin="0,5"
+                                      Background="{DynamicResource UltraSurfaceBrush}"
+                                      BorderBrush="{DynamicResource UltraAccentBrush}"
+                                      Foreground="{DynamicResource UltraTextBrush}">
+                                <ComboBoxItem Content="ULTRA (Dark with neon accents)"/>
+                                <ComboBoxItem Content="Classic Dark"/>
+                                <ComboBoxItem Content="Light"/>
+                            </ComboBox>
+
+                            <CheckBox x:Name="ShowStatusBarCheckBox"
+                                      Content="📊 Show status bar"
+                                      Style="{StaticResource UltraSettingsCheckBoxStyle}"/>
+
+                            <CheckBox x:Name="EnableAnimationsCheckBox"
+                                      Content="✨ Enable smooth animations"
+                                      Style="{StaticResource UltraSettingsCheckBoxStyle}"/>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <!-- Extensions -->
+                    <GroupBox Style="{StaticResource UltraSettingsGroupStyle}">
+                        <GroupBox.Header>
+                            <TextBlock Text="🧩 Extensions &amp; Add-ons" Foreground="{DynamicResource UltraTextBrush}" FontWeight="Bold"/>
+                        </GroupBox.Header>
+                        <StackPanel>
+                            <CheckBox x:Name="EnableExtensionsCheckBox"
+                                      Content="🔌 Enable browser extensions"
+                                      Style="{StaticResource UltraSettingsCheckBoxStyle}"/>
+
+                            <Button x:Name="ManageExtensionsButton"
+                                    Content="🛠️ Manage Extensions"
+                                    Style="{StaticResource UltraSettingsButtonStyle}"
+                                    HorizontalAlignment="Left"
+                                    Click="ManageExtensionsButton_Click"/>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <!-- Advanced Settings -->
+                    <GroupBox Style="{StaticResource UltraSettingsGroupStyle}">
+                        <GroupBox.Header>
+                            <TextBlock Text="⚙️ Advanced Settings" Foreground="{DynamicResource UltraTextBrush}" FontWeight="Bold"/>
+                        </GroupBox.Header>
+                        <StackPanel>
+                            <CheckBox x:Name="EnableJavaScriptCheckBox"
+                                      Content="💻 Enable JavaScript"
+                                      Style="{StaticResource UltraSettingsCheckBoxStyle}"/>
+
+                            <CheckBox x:Name="EnableDevToolsCheckBox"
+                                      Content="🔧 Enable Developer Tools"
+                                      Style="{StaticResource UltraSettingsCheckBoxStyle}"/>
+
+                            <Label Content="User Agent String:" Style="{StaticResource UltraSettingsLabelStyle}"/>
+                            <TextBox x:Name="UserAgentTextBox"
+                                     Style="{StaticResource UltraSettingsTextBoxStyle}"
+                                     Text="CoresBrowser-ULTRA/1.0 (Chromium Fork, AI-Powered)"
+                                     IsReadOnly="True"/>
+                        </StackPanel>
+                    </GroupBox>
+
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Bottom Button Bar -->
+            <Border Height="60" VerticalAlignment="Bottom"
+                    Background="{DynamicResource UltraSurfaceBrush}"
+                    BorderBrush="{DynamicResource UltraAccentBrush}"
+                    BorderThickness="0,1,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock x:Name="StatusTextBlock"
+                               Grid.Column="0"
+                               Text="Ready to save settings"
+                               Foreground="{DynamicResource UltraTextSecondaryBrush}"
+                               FontSize="12"
+                               VerticalAlignment="Center"
+                               Margin="20,0,0,0"/>
+
+                    <Button x:Name="ResetButton"
+                            Grid.Column="1"
+                            Content="🔄 Reset to Defaults"
+                            Style="{StaticResource UltraSettingsButtonStyle}"
+                            Background="{DynamicResource UltraAccentBrush}"
+                            Click="ResetButton_Click"/>
+
+                    <Button x:Name="SaveButton"
+                            Grid.Column="2"
+                            Content="💾 Save Settings"
+                            Style="{StaticResource UltraSettingsButtonStyle}"
+                            Background="{DynamicResource UltraPrimaryBrush}"
+                            Click="SaveButton_Click"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

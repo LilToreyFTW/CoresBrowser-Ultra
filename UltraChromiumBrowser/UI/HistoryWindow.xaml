@@ -1,0 +1,355 @@
+<Window x:Class="UltraChromiumBrowser.UI.HistoryWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:UltraChromiumBrowser.UI"
+        mc:Ignorable="d"
+        Title="Browsing History - CoresBrowser ULTRA" Height="600" Width="800"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource UltraSurfaceBrush}"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        BorderThickness="2"
+        BorderBrush="{DynamicResource UltraPrimaryBrush}">
+
+    <Window.Resources>
+        <Style x:Key="UltraHistoryListBoxStyle" TargetType="ListBox">
+            <Setter Property="Background" Value="{DynamicResource UltraSurfaceBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource UltraAccentBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="{DynamicResource UltraTextBrush}"/>
+        </Style>
+
+        <Style x:Key="UltraHistoryListBoxItemStyle" TargetType="ListBoxItem">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="Border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Border" Property="Background" Value="{DynamicResource UltraAccentBrush}" />
+                                <Setter TargetName="Border" Property="Opacity" Value="0.1"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Border" Property="Background" Value="{DynamicResource UltraPrimaryBrush}" />
+                                <Setter TargetName="Border" Property="Opacity" Value="0.2"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border Background="{DynamicResource UltraSurfaceBrush}"
+            BorderBrush="{DynamicResource UltraPrimaryBrush}"
+            BorderThickness="2"
+            CornerRadius="10">
+
+        <Grid>
+            <!-- Custom Title Bar -->
+            <Border Height="40" VerticalAlignment="Top"
+                    Background="{DynamicResource UltraPrimaryBrush}"
+                    CornerRadius="8,8,0,0">
+                <Grid>
+                    <TextBlock Text="🕒 ULTRA Browsing History"
+                               Foreground="White"
+                               FontSize="16"
+                               FontWeight="Bold"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Center"/>
+                    <Button x:Name="CloseButton"
+                            Content="✕"
+                            Width="30" Height="30"
+                            HorizontalAlignment="Right"
+                            Margin="0,0,10,0"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Foreground="White"
+                            FontSize="14"
+                            Cursor="Hand"
+                            Click="CloseButton_Click"/>
+                </Grid>
+            </Border>
+
+            <!-- Main Content -->
+            <Grid Margin="0,40,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Search and Controls -->
+                <Border Grid.Row="0"
+                        Background="{DynamicResource UltraSurfaceBrush}"
+                        BorderBrush="{DynamicResource UltraAccentBrush}"
+                        BorderThickness="0,0,0,1"
+                        Padding="15">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Search Box -->
+                        <TextBox x:Name="SearchTextBox"
+                                 Grid.Column="0"
+                                 Margin="0,0,10,0"
+                                 Padding="8"
+                                 VerticalContentAlignment="Center"
+                                 Background="{DynamicResource UltraSurfaceBrush}"
+                                 BorderBrush="{DynamicResource UltraAccentBrush}"
+                                 BorderThickness="1"
+                                 Foreground="{DynamicResource UltraTextBrush}"
+                                 FontSize="14"
+                                 TextChanged="SearchTextBox_TextChanged"
+                                 KeyDown="SearchTextBox_KeyDown">
+                            <TextBox.Style>
+                                <Style TargetType="TextBox">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="TextBox">
+                                                <Border x:Name="border"
+                                                        Background="{TemplateBinding Background}"
+                                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                                        CornerRadius="5">
+                                                    <ScrollViewer x:Name="PART_ContentHost"
+                                                                  Focusable="false"
+                                                                  HorizontalScrollBarVisibility="Hidden"
+                                                                  VerticalScrollBarVisibility="Hidden"/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="true">
+                                                        <Setter Property="BorderBrush" TargetName="border" Value="{DynamicResource UltraPrimaryBrush}"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsFocused" Value="true">
+                                                        <Setter Property="BorderBrush" TargetName="border" Value="{DynamicResource UltraPrimaryBrush}"/>
+                                                        <Setter Property="BorderThickness" TargetName="border" Value="2"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </TextBox.Style>
+                        </TextBox>
+
+                        <!-- Refresh Button -->
+                        <Button x:Name="RefreshButton"
+                                Grid.Column="1"
+                                Content="🔄"
+                                Width="40" Height="35"
+                                Margin="0,0,5,0"
+                                Background="{DynamicResource UltraAccentBrush}"
+                                BorderThickness="0"
+                                Foreground="White"
+                                FontSize="14"
+                                Cursor="Hand"
+                                ToolTip="Refresh History"
+                                Click="RefreshButton_Click">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border x:Name="border"
+                                                        Background="{TemplateBinding Background}"
+                                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                                        CornerRadius="5">
+                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="true">
+                                                        <Setter Property="Opacity" TargetName="border" Value="0.8"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsPressed" Value="true">
+                                                        <Setter Property="Opacity" TargetName="border" Value="0.6"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+
+                        <!-- Clear History Button -->
+                        <Button x:Name="ClearHistoryButton"
+                                Grid.Column="2"
+                                Content="🗑️ Clear All"
+                                Width="90" Height="35"
+                                Background="{DynamicResource UltraAccentBrush}"
+                                BorderThickness="0"
+                                Foreground="White"
+                                FontSize="12"
+                                Cursor="Hand"
+                                ToolTip="Clear All History"
+                                Click="ClearHistoryButton_Click">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border x:Name="border"
+                                                        Background="{TemplateBinding Background}"
+                                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                                        CornerRadius="5">
+                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="true">
+                                                        <Setter Property="Opacity" TargetName="border" Value="0.8"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsPressed" Value="true">
+                                                        <Setter Property="Opacity" TargetName="border" Value="0.6"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                    </Grid>
+                </Border>
+
+                <!-- History List -->
+                <ListBox x:Name="HistoryListBox"
+                         Grid.Row="1"
+                         Margin="15"
+                         Style="{StaticResource UltraHistoryListBoxStyle}"
+                         ItemContainerStyle="{StaticResource UltraHistoryListBoxItemStyle}"
+                         SelectionMode="Single"
+                         MouseDoubleClick="HistoryListBox_MouseDoubleClick"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="0,5">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Content -->
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="{Binding Title}"
+                                               FontWeight="Bold"
+                                               FontSize="14"
+                                               Foreground="{DynamicResource UltraTextBrush}"
+                                               TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding Url}"
+                                               FontSize="12"
+                                               Foreground="{DynamicResource UltraAccentBrush}"
+                                               TextWrapping="Wrap"
+                                               Margin="0,2,0,0"/>
+                                    <TextBlock Text="{Binding Timestamp, StringFormat='Visited: {0:g}'}"
+                                               FontSize="10"
+                                               Foreground="{DynamicResource UltraTextSecondaryBrush}"
+                                               Margin="0,2,0,0"/>
+                                </StackPanel>
+
+                                <!-- Visit Count -->
+                                <Border Grid.Column="1"
+                                        Background="{DynamicResource UltraPrimaryBrush}"
+                                        CornerRadius="10"
+                                        Padding="5,2"
+                                        Margin="10,0"
+                                        Visibility="{Binding VisitCount, Converter={StaticResource IntToVisibilityConverter}}">
+                                    <TextBlock Text="{Binding VisitCount, StringFormat='👁️ {0}'}"
+                                               FontSize="10"
+                                               Foreground="White"
+                                               FontWeight="Bold"/>
+                                </Border>
+
+                                <!-- Delete Button -->
+                                <Button Grid.Column="2"
+                                        Content="❌"
+                                        Width="25" Height="25"
+                                        Background="Transparent"
+                                        BorderThickness="0"
+                                        Foreground="{DynamicResource UltraAccentBrush}"
+                                        FontSize="12"
+                                        Cursor="Hand"
+                                        ToolTip="Delete this entry"
+                                        Tag="{Binding Url}"
+                                        Click="DeleteHistoryEntryButton_Click">
+                                    <Button.Style>
+                                        <Style TargetType="Button">
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate TargetType="Button">
+                                                        <Border x:Name="border"
+                                                                Background="{TemplateBinding Background}"
+                                                                BorderBrush="{TemplateBinding BorderBrush}"
+                                                                BorderThickness="{TemplateBinding BorderThickness}"
+                                                                CornerRadius="3">
+                                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                        </Border>
+                                                        <ControlTemplate.Triggers>
+                                                            <Trigger Property="IsMouseOver" Value="true">
+                                                                <Setter Property="Opacity" TargetName="border" Value="0.7"/>
+                                                            </Trigger>
+                                                            <Trigger Property="IsPressed" Value="true">
+                                                                <Setter Property="Opacity" TargetName="border" Value="0.5"/>
+                                                            </Trigger>
+                                                        </ControlTemplate.Triggers>
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Style>
+                                    </Button.Style>
+                                </Button>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <!-- Status Bar -->
+                <Border Grid.Row="2"
+                        Background="{DynamicResource UltraSurfaceBrush}"
+                        BorderBrush="{DynamicResource UltraAccentBrush}"
+                        BorderThickness="0,1,0,0"
+                        Padding="15">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock x:Name="StatusTextBlock"
+                                   Grid.Column="0"
+                                   Text="Ready - Double-click entries to navigate"
+                                   Foreground="{DynamicResource UltraTextSecondaryBrush}"
+                                   FontSize="12"
+                                   VerticalAlignment="Center"/>
+
+                        <TextBlock x:Name="CountTextBlock"
+                                   Grid.Column="1"
+                                   Text="0 entries"
+                                   Foreground="{DynamicResource UltraAccentBrush}"
+                                   FontSize="12"
+                                   FontWeight="Bold"
+                                   VerticalAlignment="Center"/>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

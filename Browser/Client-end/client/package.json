@@ -1,0 +1,14 @@
+{
+  "name": "coresbrowser-client",
+  "version": "1.0.0",
+  "description": "TypeScript client code for CoresBrowser",
+  "main": "dist/browser-client.js",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}
+

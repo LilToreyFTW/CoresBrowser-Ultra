@@ -1,0 +1,34 @@
+<Window x:Class="CoresBrowser.HistoryWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Browser History" Height="500" Width="700"
+        WindowStartupLocation="CenterOwner">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Browser History" FontSize="18" FontWeight="Bold" 
+                  Margin="10" HorizontalAlignment="Center"/>
+
+        <DataGrid x:Name="HistoryGrid" Grid.Row="1" Margin="10" 
+                 AutoGenerateColumns="False" IsReadOnly="True"
+                 SelectionMode="Single">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Title" Binding="{Binding Title}" Width="*"/>
+                <DataGridTextColumn Header="URL" Binding="{Binding Url}" Width="2*"/>
+                <DataGridTextColumn Header="Visit Time" Binding="{Binding VisitTime}" Width="Auto"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="10">
+            <Button Content="Clear History" Width="100" Height="30" Margin="5,0" 
+                   Click="ClearHistory_Click"/>
+            <Button Content="Close" Width="100" Height="30" Margin="5,0" 
+                   Click="Close_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
+

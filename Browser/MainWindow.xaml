@@ -1,0 +1,139 @@
+<Window x:Class="CoresBrowser.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CoresBrowser"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        mc:Ignorable="d"
+        Title="CoresBrowser AI" Height="800" Width="1200"
+        WindowStartupLocation="CenterScreen"
+        Background="#0A0A0F">
+    <Grid>
+        <Grid.Background>
+            <SolidColorBrush Color="#0A0A0F"/>
+        </Grid.Background>
+        
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Simple Title Bar -->
+        <Border Grid.Row="0" Height="35" Background="#1A1A2E" BorderBrush="#00D4FF" BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="CoresBrowser AI"
+                          Foreground="#00D4FF"
+                          VerticalAlignment="Center"
+                          Margin="15,0"
+                          FontSize="13"
+                          FontWeight="Bold"/>
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button x:Name="MinimizeButton" Content="─" Width="35" Height="35"
+                           Click="MinimizeButton_Click" Background="Transparent" Foreground="#FFFFFF"/>
+                    <Button x:Name="MaximizeButton" Content="□" Width="35" Height="35"
+                           Click="MaximizeButton_Click" Background="Transparent" Foreground="#FFFFFF"/>
+                    <Button x:Name="CloseButton" Content="✕" Width="35" Height="35"
+                           Click="CloseButton_Click" Background="Transparent" Foreground="#FF6B00"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Simple Navigation Bar -->
+        <Border Grid.Row="1" Padding="8" Background="#16213E" BorderBrush="#00D4FF" BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Simple Navigation Buttons -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Margin="8,0">
+                    <Button x:Name="BackButton" Content="◄" Width="35" Height="35"
+                            Click="BackButton_Click" Margin="0,0,5,0"
+                            Background="#2C3E50" Foreground="White" BorderThickness="0"/>
+                    <Button x:Name="ForwardButton" Content="►" Width="35" Height="35"
+                            Click="ForwardButton_Click" Margin="0,0,5,0"
+                            Background="#2C3E50" Foreground="White" BorderThickness="0"/>
+                    <Button x:Name="RefreshButton" Content="↻" Width="35" Height="35"
+                            Click="RefreshButton_Click" Margin="0,0,5,0"
+                            Background="#2C3E50" Foreground="White" BorderThickness="0"/>
+                    <Button x:Name="HomeButton" Content="⌂" Width="35" Height="35"
+                            Click="HomeButton_Click"
+                            Background="#2C3E50" Foreground="White" BorderThickness="0"/>
+                </StackPanel>
+
+                <!-- Simple Address Bar -->
+                <TextBox x:Name="AddressBar" Grid.Column="1" Height="35"
+                         VerticalContentAlignment="Center" Padding="10,0"
+                         KeyDown="AddressBar_KeyDown"
+                         Text="https://www.google.com"
+                         Background="White" Foreground="Black"
+                         BorderBrush="#BDC3C7" BorderThickness="1"/>
+
+                <!-- Simple Go Button -->
+                <Button x:Name="GoButton" Grid.Column="2" Content="Go" Width="50" Height="35"
+                        Click="GoButton_Click" Margin="5,0"
+                        Background="#3498DB" Foreground="White" BorderThickness="0"/>
+
+                <!-- Simple Menu Button -->
+                <Button x:Name="MenuButton" Grid.Column="3" Content="☰" Width="35" Height="35"
+                        Click="MenuButton_Click" Margin="5,0"
+                        Background="#2C3E50" Foreground="White" BorderThickness="0"/>
+
+                <!-- Simple Security Button -->
+                <Button x:Name="SecurityButton" Grid.Column="4" Content="🔒" Width="35" Height="35"
+                        Click="SecurityButton_Click" Margin="5,0"
+                        Background="#2C3E50" Foreground="White" BorderThickness="0"/>
+            </Grid>
+        </Border>
+
+        <!-- ADDED: Modern 3D WebView2 Container with Border Glow -->
+        <Border Grid.Row="2" Margin="4,0,4,4" 
+               BorderThickness="2"
+               CornerRadius="0,0,8,8">
+            <Border.Effect>
+                <DropShadowEffect Color="#9D4EDD" BlurRadius="25" ShadowDepth="0" Opacity="0.4"/>
+            </Border.Effect>
+            <Border.BorderBrush>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#00D4FF" Offset="0"/>
+                    <GradientStop Color="#9D4EDD" Offset="0.5"/>
+                    <GradientStop Color="#FF6B00" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.BorderBrush>
+            <Grid x:Name="WebViewContainer" Background="#000000">
+                <wv2:WebView2 x:Name="WebView" 
+                             NavigationStarting="WebView_NavigationStarting"
+                             NavigationCompleted="WebView_NavigationCompleted"
+                             CoreWebView2InitializationCompleted="WebView_CoreWebView2InitializationCompleted"/>
+            </Grid>
+        </Border>
+
+        <!-- Simple Status Bar -->
+        <Border Grid.Row="3" Height="25" Background="#34495E">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="StatusText" Grid.Column="0"
+                          Text="Ready" Foreground="White"
+                          VerticalAlignment="Center" Margin="10,0"/>
+                <TextBlock x:Name="ProgressText" Grid.Column="1"
+                          Text="" Foreground="White"
+                          VerticalAlignment="Center" Margin="10,0"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
+

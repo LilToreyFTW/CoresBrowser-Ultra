@@ -1,0 +1,33 @@
+<Application x:Class="UltraChromiumBrowser.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:UltraChromiumBrowser"
+             xmlns:converters="clr-namespace:UltraChromiumBrowser.Converters">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes/UltraTheme.xaml"/>
+                <ResourceDictionary Source="Themes/ChromiumStyles.xaml"/>
+                <ResourceDictionary Source="Themes/AIEffects.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- ADDED: Converters -->
+            <converters:StringToVisibilityConverter x:Key="StringToVisibilityConverter"/>
+
+            <!-- Ultra Colors -->
+            <SolidColorBrush x:Key="UltraPrimaryBrush" Color="#00D4FF"/>
+            <SolidColorBrush x:Key="UltraSecondaryBrush" Color="#9D4EDD"/>
+            <SolidColorBrush x:Key="UltraAccentBrush" Color="#FF6B00"/>
+            <SolidColorBrush x:Key="UltraBackgroundBrush" Color="#0A0A0F"/>
+            <SolidColorBrush x:Key="UltraSurfaceBrush" Color="#1A1A2E"/>
+
+            <!-- Gradients -->
+            <LinearGradientBrush x:Key="UltraGradientBrush" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#00D4FF" Offset="0"/>
+                <GradientStop Color="#9D4EDD" Offset="0.5"/>
+                <GradientStop Color="#FF6B00" Offset="1"/>
+            </LinearGradientBrush>
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
